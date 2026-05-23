@@ -1,0 +1,70 @@
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Login";
+}
+
+<div class="container">
+    <div class="row justify-content-center align-items-center" style="min-height: 75vh;">
+        <div class="col-md-5 col-lg-4">
+
+            <div class="card border-0 shadow-lg">
+
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h4 class="mb-0">Login</h4>
+                    <small class="opacity-75">Access your SafeVault account</small>
+                </div>
+
+                <div class="card-body p-4">
+
+                    @if (ViewBag.Error != null)
+                    {
+                        <div class="alert alert-danger py-2">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <form method="post" asp-action="Login" asp-controller="Auth">
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text"
+                                   class="form-control form-control-lg"
+                                   id="username"
+                                   name="username"
+                                   placeholder="Enter username"
+                                   required />
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password"
+                                   class="form-control form-control-lg"
+                                   id="password"
+                                   name="password"
+                                   placeholder="Enter password"
+                                   required />
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100 btn-lg">
+                            Sign in
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <div class="card-footer text-center py-3 bg-light">
+                    <small>
+                        No account yet?
+                        <a asp-controller="Auth" asp-action="Register">
+                            Create one
+                        </a>
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
