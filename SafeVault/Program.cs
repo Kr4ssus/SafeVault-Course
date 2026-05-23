@@ -6,8 +6,18 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddSingleton<UserRepository>();
+builder.Services.AddSingleton(sp =>
+{
+    var config = sp.GetRequiredService<IConfiguration>();
+
+    var cs = config.GetConnectionString("Sqlite")
+             ?? throw new InvalidOperationException("Missing connection string");
+
+    return new UserRepository(cs);
+});
+
 builder.Services.AddSingleton<AuthService>();
+
 builder.Services.AddSingleton<DatabaseInitializer>();
 builder.Services.AddSingleton<DatabaseSeeder>();
 

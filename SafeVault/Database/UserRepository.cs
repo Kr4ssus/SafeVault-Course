@@ -6,16 +6,18 @@ namespace SafeVault.Database
     {
         private readonly string _connectionString;
 
-        public UserRepository(IConfiguration configuration)
+        public UserRepository(string connectionString)
         {
-            _connectionString =
-                configuration.GetConnectionString("Sqlite")
+            _connectionString = connectionString
                 ?? throw new InvalidOperationException("Missing connection string");
         }
 
+        private SqliteConnection CreateConnection()
+            => new SqliteConnection(_connectionString);
+
         public bool UserExists(string username)
         {
-            using var connection = new SqliteConnection(_connectionString);
+            using var connection = CreateConnection();
             connection.Open();
 
             using var command = connection.CreateCommand();
@@ -35,7 +37,7 @@ namespace SafeVault.Database
 
         public void CreateUser(string username, string passwordHash, string role)
         {
-            using var connection = new SqliteConnection(_connectionString);
+            using var connection = CreateConnection();
             connection.Open();
 
             using var command = connection.CreateCommand();
@@ -55,7 +57,7 @@ namespace SafeVault.Database
 
         public string? GetPasswordHash(string username)
         {
-            using var connection = new SqliteConnection(_connectionString);
+            using var connection = CreateConnection();
             connection.Open();
 
             using var command = connection.CreateCommand();
@@ -74,7 +76,7 @@ namespace SafeVault.Database
 
         public string? GetUserRole(string username)
         {
-            using var connection = new SqliteConnection(_connectionString);
+            using var connection = CreateConnection();
             connection.Open();
 
             using var command = connection.CreateCommand();
